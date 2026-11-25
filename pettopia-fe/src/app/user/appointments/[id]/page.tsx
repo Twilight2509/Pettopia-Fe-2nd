@@ -10,6 +10,9 @@ import {
   type MedicalRecord,
 } from '@/services/petcare/petService';
 import { Spinner, LoadingState } from '@/components/ui';
+import { useToast } from '@/contexts/ToastContext';
+import RescheduleModal from './_components/RescheduleModal';
+import { RESCHEDULABLE_STATUSES } from './_constants';
 
 export default function AppointmentDetailPage() {
   const params = useParams();
@@ -21,6 +24,8 @@ export default function AppointmentDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [medicalRecord, setMedicalRecord] = useState<MedicalRecord | null>(null);
   const [loadingMedicalRecord, setLoadingMedicalRecord] = useState(false);
+  const [showReschedule, setShowReschedule] = useState(false);
+  const { showSuccess } = useToast();
 
   useEffect(() => {
     if (!appointmentId) return;
@@ -327,7 +332,26 @@ export default function AppointmentDetailPage() {
             >
               Quay lại
             </Link>
+            {RESCHEDULABLE_STATUSES.includes(appointment.status ?? '') && (
+              <button
+                type="button"
+                onClick={() => setShowReschedule(true)}
+                className="flex-1 px-6 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 transition font-medium"
+              >
+                Đổi lịch
+              </button>
+            )}
           </div>
+          <RescheduleModal
+            open={showReschedule}
+            appointment={appointment}
+            onClose={() => setShowReschedule(false)}
+            onRescheduled={(updated) => {
+              setAppointment((prev) => (prev ? { ...prev, ...updated } : prev));
+              setShowReschedule(false);
+              showSuccess('Đã đổi lịch hẹn, vui lòng chờ phòng khám xác nhận lại');
+            }}
+          />
         </div>
       </div>
     </div>

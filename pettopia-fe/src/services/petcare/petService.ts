@@ -547,6 +547,25 @@ export async function updateAppointmentStatus(
   }
 }
 
+export interface RescheduleAppointmentPayload {
+  date: string;
+  shift_id: string;
+}
+
+export async function rescheduleAppointment(
+  appointmentId: string,
+  payload: RescheduleAppointmentPayload,
+): Promise<AppointmentDetail> {
+  try {
+    const url = `/healthcare/appointments/${encodeURIComponent(appointmentId)}/reschedule`;
+    const response = await apiClient.patch(url, payload);
+    return response.data?.data || response.data;
+  } catch (error) {
+    logAxiosError('rescheduleAppointment', error);
+    throw error;
+  }
+}
+
 // ================ ERROR LOGGING ================
 function isAxiosError(err: unknown): err is AxiosError {
     return isApiError(err);
@@ -605,6 +624,8 @@ export interface MedicalRecord {
   diagnosis?: string;
   notes?: string;
   prescription?: string;
+  follow_up_date?: string | null;
+  follow_up_note?: string;
   [key: string]: any;
 }
 

@@ -288,6 +288,8 @@ export interface MedicalRecordPayload {
   symptoms: string;
   diagnosis: string;
   notes?: string;
+  follow_up_date?: string;
+  follow_up_note?: string;
   medications?: Medication[];
 }
 
@@ -295,6 +297,8 @@ export interface UpdateMedicalRecordPayload {
   symptoms?: string;
   diagnosis?: string;
   notes?: string;
+  follow_up_date?: string;
+  follow_up_note?: string;
   medications?: Medication[];
 }
 
@@ -381,6 +385,8 @@ export interface VetSideMedicalRecordDetail {
   symptoms: string;
   diagnosis: string;
   notes?: string;
+  follow_up_date?: string | null;
+  follow_up_note?: string;
   id: string;
   createdAt: string;
   updatedAt: string;

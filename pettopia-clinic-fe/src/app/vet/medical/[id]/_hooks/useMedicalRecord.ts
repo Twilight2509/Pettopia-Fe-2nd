@@ -37,6 +37,8 @@ export function useMedicalRecord() {
   const [symptoms, setSymptoms] = useState('');
   const [diagnosis, setDiagnosis] = useState('');
   const [notes, setNotes] = useState('');
+  const [followUpDate, setFollowUpDate] = useState('');
+  const [followUpNote, setFollowUpNote] = useState('');
   const [medications, setMedications] = useState<Medication[]>([]);
 
   const [medName, setMedName] = useState('');
@@ -55,6 +57,8 @@ export function useMedicalRecord() {
     setSymptoms('');
     setDiagnosis('');
     setNotes('');
+    setFollowUpDate('');
+    setFollowUpNote('');
     setMedications([]);
   };
 
@@ -105,6 +109,8 @@ export function useMedicalRecord() {
         setSymptoms(record.symptoms || '');
         setDiagnosis(record.diagnosis || '');
         setNotes(record.notes || '');
+        setFollowUpDate(record.follow_up_date ? record.follow_up_date.slice(0, 10) : '');
+        setFollowUpNote(record.follow_up_note || '');
         setMedications(found.medications || []);
       } else {
         resetRecordForm();
@@ -155,6 +161,9 @@ export function useMedicalRecord() {
         symptoms: symptoms.trim(),
         diagnosis: diagnosis.trim(),
         notes: notes.trim() || undefined,
+        // Khi cập nhật, gửi chuỗi rỗng để xoá ngày tái khám đã có
+        follow_up_date: followUpDate || (hasRecord ? '' : undefined),
+        follow_up_note: followUpNote.trim() || undefined,
         medications: medications.length > 0 ? medications : undefined
       };
 
@@ -209,6 +218,10 @@ export function useMedicalRecord() {
     setDiagnosis,
     notes,
     setNotes,
+    followUpDate,
+    setFollowUpDate,
+    followUpNote,
+    setFollowUpNote,
     medications,
     medName,
     setMedName,

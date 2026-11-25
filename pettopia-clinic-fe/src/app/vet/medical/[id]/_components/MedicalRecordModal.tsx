@@ -1,7 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Heart, ClipboardList, FileText, Save, X } from 'lucide-react';
+import { Heart, ClipboardList, FileText, Save, X, CalendarClock } from 'lucide-react';
+import { todayInputValue } from '../_utils';
 import { Spinner } from '@/components/ui';
 import type { UseMedicalRecordReturn } from '../_hooks/useMedicalRecord';
 import MedicationEditor from './MedicationEditor';
@@ -97,6 +98,27 @@ export default function MedicalRecordModal({ m }: MedicalRecordModalProps) {
               rows={3}
               placeholder="Ghi chú thêm (tùy chọn)..."
             />
+          </div>
+
+          <div>
+            <SectionHeader icon={<CalendarClock className="text-teal-600" size={18} />} iconBg="bg-teal-100" title="Hẹn tái khám" />
+            <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
+              <input
+                type="date"
+                min={todayInputValue()}
+                value={m.followUpDate}
+                onChange={(e) => m.setFollowUpDate(e.target.value)}
+                className={TEXTAREA}
+              />
+              <input
+                type="text"
+                maxLength={500}
+                value={m.followUpNote}
+                onChange={(e) => m.setFollowUpNote(e.target.value)}
+                className={TEXTAREA}
+                placeholder="Nội dung tái khám (tùy chọn)..."
+              />
+            </div>
           </div>
 
           <div className="pt-4 border-t border-gray-200 flex justify-end gap-3">
