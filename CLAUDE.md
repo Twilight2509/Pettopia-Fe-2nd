@@ -1,6 +1,6 @@
 # Pettopia-Fe
 
-Monorepo, 2 independent Next.js 16 (App Router) + React 19 + TS + Tailwind 4 apps. No root package.json.
+Monorepo (pnpm workspace), 2 independent Next.js 16 (App Router) + React 19 + TS + Tailwind 4 apps. One `pnpm-lock.yaml` at the root.
 
 | App | Dir | Port | Users |
 |---|---|---|---|
@@ -30,6 +30,7 @@ File map: see `docs/PROJECT_STRUCTURE.md` — read it only when you need to loca
 - UI text is Vietnamese; keep files UTF-8 (PowerShell 5.1 `Get-Content` shows mojibake — use the read tool).
 - Two apps duplicate some files (`proxy.ts`, `utils/jwt.ts`, `utils/cookieHelper.ts`, `ToastContext`, `Toast`, `NotificationBell`, auth forms). Change both only if the user asks.
 
-## Commands (run inside the app dir)
-- `npm install` · `npm run dev` · `npm run build`
-- Typecheck: `npx tsc --noEmit` (no lint script configured).
+## Commands (pnpm only — do not use npm/yarn)
+- Root: `pnpm install` · `pnpm dev:fe` · `pnpm dev:clinic` · `pnpm build` · `pnpm typecheck`
+- One app: `pnpm --filter pettopia-fe <script>` (or run `pnpm dev` inside the app dir)
+- Add a dependency: `pnpm --filter <app> add <pkg>`

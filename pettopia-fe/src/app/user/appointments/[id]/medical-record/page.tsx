@@ -307,6 +307,27 @@ export default function MedicalRecordPage() {
                 </div>
               )}
 
+              {medicalRecord.follow_up_date && (
+                <div className="bg-teal-50 rounded-xl p-5 shadow-sm border border-teal-200">
+                  <h3 className="text-lg font-bold text-teal-800 mb-2">Hẹn tái khám</h3>
+                  <p className="text-gray-800">
+                    Ngày{' '}
+                    <span className="font-semibold">
+                      {new Date(medicalRecord.follow_up_date).toLocaleDateString('vi-VN', {
+                        weekday: 'long',
+                        day: '2-digit',
+                        month: '2-digit',
+                        year: 'numeric',
+                      })}
+                    </span>
+                  </p>
+                  {medicalRecord.follow_up_note && (
+                    <p className="text-gray-700 mt-1 whitespace-pre-wrap">{medicalRecord.follow_up_note}</p>
+                  )}
+                  <p className="text-xs text-gray-500 mt-2">Bạn sẽ nhận email nhắc trước ngày tái khám.</p>
+                </div>
+              )}
+
               {!medicalRecord.symptoms && !medicalRecord.diagnosis && !medicalRecord.prescription && !medicalRecord.notes && (
                 <EmptyState
                   className="bg-white rounded-xl p-12! border border-gray-200"

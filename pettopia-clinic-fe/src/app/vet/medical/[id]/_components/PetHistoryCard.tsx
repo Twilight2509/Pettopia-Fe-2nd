@@ -68,6 +68,12 @@ export default function PetHistoryCard({ petDetail, medicalRecords, hasRecord, o
                     <span className="font-medium">Ghi chú:</span> {mr.medicalRecord.notes}
                   </p>
                 )}
+                {mr.medicalRecord.follow_up_date && (
+                  <p className="text-sm text-teal-700 mt-1">
+                    <span className="font-medium">Tái khám:</span> {formatDate(mr.medicalRecord.follow_up_date)}
+                    {mr.medicalRecord.follow_up_note && ` — ${mr.medicalRecord.follow_up_note}`}
+                  </p>
+                )}
               </div>
             ))}
           </div>

@@ -1,0 +1,11 @@
+{
+  "name": "pettopia-frontend",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "dev:fe": "pnpm --filter pettopia-fe dev",
+    "dev:clinic": "pnpm --filter pettopia-clinic-fe dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r exec tsc --noEmit"
+  }
+}
